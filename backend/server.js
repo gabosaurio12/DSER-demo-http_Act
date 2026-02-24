@@ -12,7 +12,7 @@ const port = 3000;
 const corsOptions = {
     origin: '*',
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
-    exposedHeaders: ['Etag']
+    exposedHeaders: ['Etag', 'Last-Modified'],
   };
 
 // Middleware para servir archivos estáticos
@@ -52,14 +52,22 @@ app.get('/data', (req, res) => {
     }
 });
 
+const dateStamp = Date();
+
 app.get('/pokemon', (req, res) => {
     const pokemon = {
-        nombre: "pikachu",
-        tipo: "electrico",
-        poder: "rayos"
+        nombre: "Charmander",
+        tipo: "Fuego",
+        poder: "Lanzallamas",
+        modificationDate: "Tue Feb 24 2026 17:09:39 GMT-0600 (hora estándar central)"
     };
 
-    res.json(pokemon);
+    if (req.headers[`'If-Modified-Since'`] === pokemon.modificationDate) {
+        req.status(304).end();
+    } else {
+        res.setHeader('Last-Modified', dateStamp);
+        res.json(pokemon);
+    }
 });
 
     app.listen(port, () => {
