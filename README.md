@@ -1,4 +1,5 @@
 # dser-demo-http
+Actividad de clase para la EE DSER, implementación con Pokemon en el formato de fecha completo.
 
 ## Descripción
 Pequeña aplicación Node.js que consta de un frontend simple (HTML) y un backend Express. Permite ver cómo funciona una consulta condicional mediante ETag:
